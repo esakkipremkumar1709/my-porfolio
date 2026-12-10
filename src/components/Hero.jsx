@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Facebook, Instagram, Linkedin, Github, Twitter, Download } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Facebook, Instagram, Linkedin, Github, Twitter, Download, Eye, X } from 'lucide-react';
 import { useTypewriter } from '../hooks/useTypewriter';
 import resumePdf from '../resume/Esakki_prem_Kumar.pdf';
 
@@ -181,6 +181,22 @@ function Avatar3D() {
 }
 
 export default function Hero() {
+  const [showResumeModal, setShowResumeModal] = useState(false);
+
+  useEffect(() => {
+    if (!showResumeModal) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setShowResumeModal(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showResumeModal]);
+
   const typewriterText = useTypewriter([
     'MERN Stack Developer',
     'Full Stack Developer',
@@ -260,7 +276,7 @@ export default function Hero() {
             })}
           </div>
 
-          <div className="pt-4">
+          <div className="pt-4 flex flex-wrap items-center gap-4">
             <a
               href={resumePdf}
               download="Esakki_prem_Kumar.pdf"
@@ -271,6 +287,15 @@ export default function Hero() {
               <Download className="w-5 h-5" />
               <span>Download CV</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => setShowResumeModal(true)}
+              className="inline-flex items-center justify-center gap-2 px-[26px] py-[10px] rounded-full border-2 border-[#0ef] text-[#0ef] text-base font-semibold tracking-wider transition-all duration-300 hover:bg-[#0ef] hover:text-[#1f242d] hover:shadow-[0_0_1.5rem_#0ef] hover:-translate-y-0.5 cursor-pointer"
+            >
+              <Eye className="w-5 h-5" />
+              <span>Preview CV</span>
+            </button>
           </div>
         </motion.div>
 
@@ -284,6 +309,49 @@ export default function Hero() {
           <Avatar3D />
         </motion.div>
       </div>
+
+      {/* Resume PDF Popup Preview Modal */}
+      <AnimatePresence>
+        {showResumeModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowResumeModal(false)}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-[#1f242d] border-2 border-[#0ef] shadow-[0_0_30px_#0ef] rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden relative"
+            >
+              <div className="flex items-center justify-between px-5 py-3.5 bg-[#323946] border-b border-[#0ef]/30">
+                <div className="flex items-center gap-2 text-[#0ef] font-semibold">
+                  <Eye className="w-5 h-5" />
+                  <span>Resume Preview</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowResumeModal(false)}
+                  aria-label="Close Resume Preview"
+                  className="text-slate-300 hover:text-[#0ef] p-1.5 rounded-full bg-[#1f242d]/80 hover:bg-[#1f242d] transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <iframe
+                src={resumePdf}
+                title="Esakki PremKumar M Resume Preview"
+                className="w-full flex-1 bg-white border-0"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

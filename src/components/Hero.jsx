@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Facebook, Instagram, Linkedin, Github, Twitter, Download } from 'lucide-react';
 import { useTypewriter } from '../hooks/useTypewriter';
+import resumePdf from '../resume/Esakki_prem_Kumar.pdf';
 
 /* ---------- Live particle network background (canvas, no extra deps) ---------- */
 function ParticleBackground() {
@@ -261,12 +262,10 @@ export default function Hero() {
 
           <div className="pt-4">
             <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                const contactSec = document.getElementById('contact');
-                if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
-              }}
+              href={resumePdf}
+              download="Esakki_prem_Kumar.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="neon-btn gap-2 shadow-[0_0_1.5rem_#0ef] hover:shadow-[0_0_2.5rem_#0ef]"
             >
               <Download className="w-5 h-5" />

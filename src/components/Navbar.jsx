@@ -5,11 +5,12 @@ import { useActiveSection } from '../hooks/useActiveSection';
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const activeSection = useActiveSection(['home', 'about', 'certifications', 'services', 'skills', 'projects', 'contact']);
+  const activeSection = useActiveSection(['home', 'about', 'education', 'certifications', 'services', 'skills', 'projects', 'contact']);
 
   const navLinks = [
     { name: 'Home', href: '#home', id: 'home' },
     { name: 'About', href: '#about', id: 'about' },
+    { name: 'Education', href: '#education', id: 'education' },
     { name: 'Certifications', href: '#certifications', id: 'certifications' },
     { name: 'Skills', href: '#skills', id: 'skills' },
     { name: 'Projects', href: '#projects', id: 'projects' },
@@ -60,7 +61,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-8">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
